@@ -197,7 +197,54 @@
             </div>
         </div>
     </section>
+    <section id="projets" class="reveal" style="background: var(--off-white);">
+        <div class="section-header">
+            <h2>Projets clés</h2>
+            <p>Comment j'ai structuré, automatisé et valorisé la donnée</p>
+        </div>
 
+        <div class="synergy-container">
+            <div class="syn-card">
+                <h3>Suivi Qualité & Alerting</h3>
+                <p style="color: var(--gray); margin-bottom: 18px;"><strong>Problème :</strong> Repérer tôt les anomalies sur les flux quotidiens avant l'ouverture des rapports par les équipes et éviter un envoi d'alertes manuel trop lourd le matin.</p>
+                <ul>
+                    <li><strong>Monitoring Power BI (DAX / Fabric) :</strong> Suivi d'une vingtaine de KPI métier (ventes, stock, activité entrepôt, fidélité, entrées magasin) sur J-1, J-2 et 180 jours comparables, avec détection d'anomalies par Z-score (en excluant les jours sans activité ou valeurs nulles).</li>
+                    <li><strong>App MyData Monitoring (Python / Streamlit) :</strong> Application web d'envoi d'alertes (modes Tout OK, Partiel sur ~60 rapports, Retard Global par domaine) avec aperçu HTML, gestion des secrets et déploiement continu via GitHub et Streamlit Cloud.</li>
+                    <li><strong>Impact :</strong> Passage d'une détection réactive à un contrôle matinal structuré et une diffusion plus rapide et fiable.</li>
+                </ul>
+            </div>
+
+            <div class="syn-card">
+                <h3>Reporting & Gouvernance BI</h3>
+                <p style="color: var(--gray); margin-bottom: 18px;"><strong>Problème :</strong> Fiabiliser des données hétérogènes, sécuriser les périmètres d'accès et rendre des analyses lisibles aux métiers.</p>
+                <ul>
+                    <li><strong>Rapport Groupes AD (Power BI / TMDL / PySpark) :</strong> Structuration des accès (TECH, FONCTION, LOCALISATION), repérage des multi-localisations anormales, suivi de conformité (Google Sheets vs droits réels) et ingestion automatisée via un notebook Spark Fabric appelant l'API Admin Power BI vers une table Delta.</li>
+                    <li><strong>Rapport Codes Postaux France :</strong> Suivi des ventes par zone géographique et comparaisons N-1 avec déduplication des codes postaux en amont (Power Query) et sécurité par localisation (RLS), sur un modèle versionné en TMDL via Git.</li>
+                    <li><strong>Impact :</strong> Une meilleure traçabilité des droits, des données géographiques nettoyées en amont et des tableaux de bord maintenables.</li>
+                </ul>
+            </div>
+
+            <div class="syn-card">
+                <h3>Automatisation de Processus</h3>
+                <p style="color: var(--gray); margin-bottom: 18px;"><strong>Problème :</strong> Remplacer un traitement manuel long, peu traçable et dépendant d'une ancienne base Access chez Orange.</p>
+                <ul>
+                    <li><strong>Import, contrôles & PostgreSQL :</strong> Modélisation relationnelle, vérifications automatiques à l'import (colonnes, doublons, formats, montants CGR) et archivage des lignes traitées pour éviter les doublons.</li>
+                    <li><strong>Règles métier SQL & Interface Streamlit :</strong> Traitement en trois étapes SQL (statut temporaire, prise en compte des causes d'archivage, régularisation et montant), interface par boutons sans code et exports Excel synthétiques nommés dynamiquement.</li>
+                    <li><strong>Impact :</strong> Outil utilisé chaque semaine, gain de temps et de traçabilité, et réduction nette des régularisations indues (jusqu'à ~124 k€ d'écart constaté sur un dossier test de 1 799 lignes).</li>
+                </ul>
+            </div>
+
+            <div class="syn-card">
+                <h3>Prévision Ventes Nulles & Stocks</h3>
+                <p style="color: var(--gray); margin-bottom: 18px;"><strong>Problème :</strong> Anticiper avant les soldes les articles risquant de ne réaliser aucune vente (environ 45 % sur Été 2024).</p>
+                <ul>
+                    <li><strong>Extraction & Exploration (SQL / BigQuery / Python) :</strong> Connexion à BigQuery, requêtes paramétrées et archivées sur la période plein tarif avant soldes, et analyse des facteurs clés (implantation magasin, marque, marque propre vs nationale, reconduction, historique).</li>
+                    <li><strong>Modélisation LightGBM :</strong> Construction d'un modèle de classification LightGBM pour repérer les références à risque en amont et nourrir la réflexion sur la gestion des stocks.</li>
+                    <li><strong>Impact :</strong> Une approche chiffrée pour prioriser les contrôles et accompagner les décisions liées aux stocks.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
     <section id="engagements" class="values-section reveal">
         <h2>Retours d'expérience</h2>
         <p style="max-width: 700px; margin: 0 auto; color: #ccc; margin-bottom: 45px;">Ce que soulignent les managers avec lesquels j'ai travaillé.</p>
